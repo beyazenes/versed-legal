@@ -58,3 +58,6 @@ hr { border: none; border-top: 1px solid var(--rule); margin: 32px 0; }
 footer { margin-top: 36px; font-size: 14px; color: var(--muted); }
 footer a { color: var(--muted); margin-right: 14px; }
 section[lang]:not(.active) { display: none; }
+.store { display: inline-block; margin: 14px 0 6px; line-height: 0; }
+.store img { height: 48px; width: auto; }
+.store:hover { opacity: .85; }
