@@ -1,7 +1,10 @@
-// Shows English by default; ?lang=tr or the Türkçe button switches to Turkish.
+// Opens in the visitor's language (English, Turkish or Spanish; otherwise
+// English). ?lang=tr, ?lang=es or the buttons override it.
 (function () {
   var param = new URLSearchParams(location.search).get("lang");
-  var lang = param === "tr" ? "tr" : "en";
+  var known = ["en", "tr", "es"];
+  var own = (navigator.language || "en").slice(0, 2).toLowerCase();
+  var lang = known.indexOf(param) >= 0 ? param : known.indexOf(own) >= 0 ? own : "en";
   function apply(l) {
     document.documentElement.lang = l;
     document.querySelectorAll("section[lang]").forEach(function (s) {
